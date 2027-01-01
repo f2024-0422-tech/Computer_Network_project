@@ -1,0 +1,44 @@
+{
+  "security": {
+    "hmac_enabled": true,
+    "hmac_secret": "csc332-g1-p6-shared-secret-2026",
+    "max_packet_bytes": 8192,
+    "rate_limit_per_sec": 500
+  },
+  "controller": {
+    "host": "10.2.1.11",
+    "udp_port": 10099
+  },
+  "timers": {
+    "hello_interval": 2.0,
+    "lsa_interval": 6.0,
+    "dv_interval": 1.5,
+    "ack_timeout": 0.35,
+    "max_retries": 3,
+    "infinity": 16
+  },
+  "routers": {
+    "R1": {"host": "10.2.1.10", "udp_port": 10001, "tcp_port": 11001, "group": "hostA", "prefixes": ["10.10.1.0/24"]},
+    "R2": {"host": "10.2.1.10", "udp_port": 10002, "tcp_port": 11002, "group": "hostA", "prefixes": ["10.10.2.0/24"]},
+    "R3": {"host": "10.2.1.10", "udp_port": 10003, "tcp_port": 11003, "group": "hostA", "prefixes": ["10.10.3.0/24"]},
+    "R4": {"host": "10.2.1.10", "udp_port": 10004, "tcp_port": 11004, "group": "hostA", "prefixes": ["10.10.4.0/24"]},
+    "R5": {"host": "10.2.1.70", "udp_port": 10005, "tcp_port": 11005, "group": "hostB", "prefixes": ["10.10.5.0/24"]},
+    "R6": {"host": "10.2.1.70", "udp_port": 10006, "tcp_port": 11006, "group": "hostB", "prefixes": ["10.10.6.0/24", "10.10.8.128/25"]},
+    "R7": {"host": "10.2.1.70", "udp_port": 10007, "tcp_port": 11007, "group": "hostB", "prefixes": ["10.10.7.0/24"]},
+    "R8": {"host": "10.2.1.70", "udp_port": 10008, "tcp_port": 11008, "group": "hostB", "prefixes": ["10.10.8.0/24"]}
+  },
+  "links": [
+    {"u": "R1", "v": "R2", "cost": 2},
+    {"u": "R1", "v": "R3", "cost": 5},
+    {"u": "R2", "v": "R3", "cost": 1},
+    {"u": "R2", "v": "R4", "cost": 2},
+    {"u": "R3", "v": "R5", "cost": 3},
+    {"u": "R3", "v": "R7", "cost": 6},
+    {"u": "R4", "v": "R5", "cost": 2},
+    {"u": "R4", "v": "R6", "cost": 4},
+    {"u": "R5", "v": "R6", "cost": 1},
+    {"u": "R5", "v": "R7", "cost": 5},
+    {"u": "R6", "v": "R8", "cost": 2},
+    {"u": "R7", "v": "R8", "cost": 1}
+  ]
+}
